@@ -5,6 +5,7 @@ var builder = Host.CreateApplicationBuilder(args);
 
 builder.Services.AddExtraction(builder.Configuration);
 builder.Services.AddDimensionLoad(builder.Configuration);
+builder.Services.AddFactLoad(builder.Configuration);
 builder.Services.AddHostedService<Worker>();
 
 var host = builder.Build();
