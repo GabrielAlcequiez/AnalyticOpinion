@@ -3,6 +3,8 @@ namespace AnalyticOpinion.Data.Models;
 // Todo se guarda como texto, tal como viene de la fuente; los tipos se validan en la Transformación.
 public sealed record StageOpinion
 {
+    // StageOpinion.ID: lo genera SQL Server, solo tiene valor cuando la fila se lee de staging.
+    public int Id { get; init; }
     public required Guid BatchId { get; init; }
     public required string Origin { get; init; }
     public required string OriginalOpinionId { get; init; }

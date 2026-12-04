@@ -4,6 +4,7 @@ using AnalyticOpinion.Data.Extractors;
 using AnalyticOpinion.Data.Loaders;
 using AnalyticOpinion.Data.Persistence;
 using AnalyticOpinion.Data.Services;
+using AnalyticOpinion.Data.Transformers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -42,6 +43,17 @@ public static class DependencyInjection
 
         services.TryAddSingleton<ISqlConnectionFactory, SqlConnectionFactory>();
         services.AddTransient<IDimensionLoader, DimensionLoader>();
+
+        return services;
+    }
+
+    public static IServiceCollection AddFactLoad(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddValidatedOptions<LoadOptions>(configuration, LoadOptions.SectionName);
+
+        services.TryAddSingleton<ISqlConnectionFactory, SqlConnectionFactory>();
+        services.AddTransient<OpinionTransformer>();
+        services.AddTransient<IFactLoader, FactLoader>();
 
         return services;
     }
