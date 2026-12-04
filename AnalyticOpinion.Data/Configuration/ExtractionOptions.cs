@@ -31,6 +31,10 @@ public sealed class CsvSourceOptions
 
     [Required]
     public string SearchPattern { get; set; } = "surveys*.csv";
+
+    // Data_Source.ID de ETL_Opinion al que pertenecen las encuestas (el CSV no lo trae).
+    [Range(1, int.MaxValue)]
+    public int DataSourceId { get; set; }
 }
 
 // Fuente BD relacional: reseñas web.

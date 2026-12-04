@@ -138,7 +138,7 @@ public sealed class CsvExtractor(
 
     private static bool TooLong(string? value, int max) => value is not null && value.Length > max;
 
-    private static StageOpinion ToStage(SurveyCsvRecord r, Guid batchId) => new()
+    private StageOpinion ToStage(SurveyCsvRecord r, Guid batchId) => new()
     {
         BatchId = batchId,
         Origin = OpinionOrigin.Survey,
@@ -150,6 +150,7 @@ public sealed class CsvExtractor(
         OriginalClassification = r.Clasificacion,
         OriginalScore = r.PuntajeSatisfaccion,
         SourceName = r.Fuente,
-        OriginalDataSourceId = null // las encuestas del CSV no traen Data_Source de ETL_Opinion
+        // El CSV no trae Data_Source: se toma de configuración, igual que en ETL_Opinion (Encuesta Interna).
+        OriginalDataSourceId = _options.DataSourceId.ToString(CultureInfo.InvariantCulture)
     };
 }
