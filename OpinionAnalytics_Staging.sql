@@ -31,7 +31,3 @@ CREATE TABLE dbo.StageOpinion (
         CONSTRAINT DF_StageOpinion_ExtractedAt DEFAULT SYSUTCDATETIME()
 ) ON [PRIMARY];
 GO
-
-CREATE INDEX IX_StageOpinion_Origin
-ON dbo.StageOpinion (Origin, OriginalOpinionID);
-GO
