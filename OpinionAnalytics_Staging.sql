@@ -1,13 +1,3 @@
--- =====================================================================
--- OpinionAnalytics - Área de Staging (Fase de Extracción)
--- Única tabla staging: recibe las opiniones crudas de las 3 fuentes
--- (CSV de encuestas, BD relacional de reseñas web, API de redes sociales).
--- Los datos se guardan como texto, sin transformar; la validación y
--- conversión de tipos ocurre en la fase de Transformación.
--- Los maestros (cliente, producto, fuente, clasificación) NO pasan por
--- staging: la fase de Carga los lee directo de ETL_Opinion.
--- =====================================================================
-
 USE OpinionAnalytics;
 GO
 

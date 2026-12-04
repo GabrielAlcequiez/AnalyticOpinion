@@ -49,16 +49,22 @@ GO
 
 -- TABLA DE HECHOS: FG_FACTS
 
+-- La llave de negocio es (Origin, OriginalOpinionID): StageOpinion se vacía en cada corrida,
+-- así que StageOpinionID solo sirve de rastreo
 CREATE TABLE dbo.FactOpinion (
-    OpinionID INT PRIMARY KEY NOT NULL,
-    StageOpinionID INT UNIQUE NOT NULL,
+    OpinionID INT IDENTITY(1,1) PRIMARY KEY NOT NULL,
+    StageOpinionID INT NOT NULL,
+    Origin VARCHAR(30) NOT NULL,
+    OriginalOpinionID VARCHAR(30) NOT NULL,
     Comment NVARCHAR(MAX) NOT NULL,
     SatisfactionScore INT NULL,
     DateID INT NOT NULL,
     ClientID INT NULL,
     ProductID INT NULL,
     SourceID INT NOT NULL,
-    ClassificationID INT NOT NULL
+    ClassificationID INT NOT NULL,
+
+    CONSTRAINT UQ_FactOpinion_Business UNIQUE (Origin, OriginalOpinionID)
 ) ON FG_FACTS;
 GO
 
